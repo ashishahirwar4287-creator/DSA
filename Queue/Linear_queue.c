@@ -18,7 +18,7 @@ void enqueue(int value) {
         return;
     }
     if (front == -1) {
-        front = 0;  // First element inserted
+        front = 0;  
     }
     rear++;
     queue[rear] = value;
@@ -33,7 +33,7 @@ int dequeue() {
     int removed = queue[front];
     front++;
 
-    // Reset pointers if queue becomes empty after deletion
+    
     if (front > rear) {
         front = rear = -1;
     }
@@ -65,16 +65,16 @@ int main() {
     enqueue(10);
     enqueue(20);
     enqueue(30);
-    display();            // 10 20 30
+    display();            
 
-    printf("Front element: %d\n", peek());  // 10
-    dequeue();            // Removes 10
-    display();            // 20 30
+    printf("Front element: %d\n", peek());  
+    dequeue();            
+    display();            
 
     enqueue(40);
     enqueue(50);
-    enqueue(60);          // Overflow because rear reached MAX - 1
-    display();            // 20 30 40 50
+    enqueue(60);          
+    display();           
 
     return 0;
 }
