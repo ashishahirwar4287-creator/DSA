@@ -21,7 +21,7 @@ void enqueue(int value) {
         front = 0;
         rear = 0;
     } else {
-        rear = (rear + 1) % MAX;  // Wrap around to index 0 when rear reaches MAX - 1
+        rear = (rear + 1) % MAX;  
     }
     queue[rear] = value;
     printf("Enqueued: %d\n", value);
@@ -35,9 +35,9 @@ int dequeue() {
     int removed = queue[front];
 
     if (front == rear) {
-        front = rear = -1;        // Last element removed; reset to empty
+        front = rear = -1;        
     } else {
-        front = (front + 1) % MAX; // Wrap around to index 0
+        front = (front + 1) % MAX; 
     }
     printf("Dequeued: %d\n", removed);
     return removed;
@@ -72,15 +72,16 @@ int main() {
     enqueue(30);
     enqueue(40);
     enqueue(50);
-    display();       // 10 20 30 40 50
+    display();       
 
-    dequeue();       // Removes 10 (index 0 is now free)
-    dequeue();       // Removes 20 (index 1 is now free)
+    dequeue();      
+    dequeue();       
 
-    enqueue(60);     // Wraps around into index 0!
-    enqueue(70);     // Wraps around into index 1!
-    display();       // 30 40 50 60 70
+    enqueue(60);     
+    enqueue(70);     
+    display();       
 
-    enqueue(80);     // Now genuinely full -> Overflow
+    enqueue(80);     
+    
     return 0;
 }
